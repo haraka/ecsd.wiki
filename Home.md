@@ -7,33 +7,25 @@ Coming Soon!
 ````
 
   clamav clamdscan
-    ✓ is present 
-    ✓ finds eicar virus in message (428ms)
-    ✓ passes a clean message (70ms)
+    ✓ finds eicar virus in message 
+    ✓ passes a clean message 
 
   clamav clamd TCP
-    ✓ is listening 
-    ✓ is working 
-    ✓ detects virus in message 
+    ✓ detects a virus laden message 
     ✓ passes a clean message 
 
   clamav clamd unix socket
-    ✓ is listening 
-    ✓ is working 
     ✓ detects virus in message 
     ✓ passes a clean message 
 
-  clamav
-    ✓ is available 
+  clamav scan dispatch
     ✓ scans viruses 
     ✓ scans clean 
 
   cloud-email-scanner
     loadConfig
       ✓ has loadConfig function 
-ENOENT, no such file or directory '/etc/cloud-email-scanner.ini'
       ✓ finds cloud-email-scanner.ini 
-ENOENT, no such file or directory '/etc/cloud-email-scanner.ini'
       ✓ config has expected sections 
 
   detect-cli
@@ -41,12 +33,29 @@ ENOENT, no such file or directory '/etc/cloud-email-scanner.ini'
     ✓ does not find the bin "does-not-ever-exist" 
 
   detect-socket
-    ✓ finds clamd.socket 
+    - finds clamd.socket
     ✓ does not file files that are not sockets 
 
   detect-tcp
-    ✓ detects a listening port 
+    - detects a listening port
     ✓ detects a non-listening port 
+
+  dspam bin
+    - detects spam message
+    ✓ passes a clean message 
+
+  dspam TCP
+    ✓ pings 
+    - detects a spam message
+    ✓ passes a clean message 
+
+  dspam unix socket
+    - detects spam message
+    - passes a clean message
+
+  dspam scan dispatch
+    - scans spam
+    ✓ scans clean 
 
   logger
     ✓ has info function 
@@ -60,14 +69,30 @@ test info
       ✓ error 
 
   opendkim
-    ✓ is present 
-    ✓ valid signed message yields pass (540ms)
-    ✓ invalid signed message yields fail (580ms)
-    ✓ unsigned message yields failure (499ms)
+    ✓ is found 
+    ✓ is available (1874ms)
+    ✓ valid signed message yields pass (1386ms)
+    ✓ invalid signed message yields fail (587ms)
+    ✓ unsigned message yields failure 
 
-  opendkim
-    ✓ is available (945ms)
+  spamassassin spamc
+    ✓ finds gtube spam message (218ms)
+    ✓ passes a clean message (176ms)
+
+  spamd TCP
+    ✓ pings (46ms)
+    ✓ detects a spam message (150ms)
+    ✓ passes a clean message (143ms)
+
+  spamd unix socket
+    ✓ detects spam message (183ms)
+    ✓ passes a clean message (172ms)
+
+  spam scan dispatch
+    ✓ scans viruses (200ms)
+    ✓ scans clean (132ms)
 
 
-  34 passing (3s)
+  39 passing (6s)
+  7 pending
 ````
