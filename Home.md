@@ -1,9 +1,5 @@
 Welcome to the ess wiki!
 
-Coming Soon!
-
-`curl -X POST -T eicar.eml localhost:8000/scan/all/eicar.html`
-
 ````
 
   clamav clamdscan
